@@ -69,28 +69,30 @@ validateConfig();
 const MODEL_MAPPING = {
   'gpt-3.5-turbo': 'nvidia/nemotron-3-super-120b-a12b',
   'gpt-4': 'nvidia/nemotron-3-ultra-550b-a55b',
-  'gpt-3.5': 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning', // was qwen/qwen3.5-397b-a17b
-  'gpt-4-turbo': 'moonshotai/kimi-k3',
+  'gpt-3.5': 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning',
+  'gpt-4-turbo': 'nvidia/nemotron-3.5-super-vl-120b-a12b',
   'claude-3-opus': 'google/diffusiongemma-26b-a4b-it',
   'claude-3-sonnet': 'openai/gpt-oss-20b',
-  'gemini-pro': 'nvidia/llama-3.1-nemotron-70b-instruct', // was nvidia/llama-3.3-nemotron-super-49b-v1.5
-  'gemini-turbo': 'nvidia/llama3-chatqa-1.5-70b', // was meta/llama-3.3-70b-instruct
-  'gpt-3.5o': 'nvidia/nemotron-3.5-lightning-30b-a3b', // was google/gemma-2b
-  'gpt-4-flash': 'deepseek-ai/deepseek-v4-flash-0731',
-  'gpt-4o': 'deepseek-ai/deepseek-v4-pro-0813',
-  'mistral': 'mistralai/mistral-large-2-instruct', // was mistralai/mistral-large-3-675b-instruct-2512
-  'mistral-turbo': 'nv-mistralai/mistral-nemo-12b-instruct', // was mistralai/mistral-medium-3.5-128b
-  'mistral-pro': 'mistralai/mistral-7b-instruct-v0.3', // was mistralai/mistral-small-4-119b-2603
-  'mistral-nemo': 'mistralai/mistral-nemotron',
-  'mistral-fast': 'nvidia/mistral-nemo-minitron-8b-8k-instruct', // was mistralai/ministral-14b-instruct-2512
+  'gemini-pro': 'nvidia/llama-3.1-nemotron-70b-instruct', 
+  'gemini-turbo': 'nvidia/llama3-chatqa-1.5-70b',
+  'gpt-3.5o': 'nvidia/nemotron-3.5-lightning-30b-a3b',
+  'gpt-4-flash': 'deepseek-ai/deepseek-v4.1-flash',
+  'gpt-4o': 'stepfun-ai/step-5-preview',
+  'mistral': 'mistralai/mistral-large-2-instruct', 
+  'mistral-turbo': 'nv-mistralai/mistral-nemo-12b-instruct',
+  'mistral-pro': 'mistralai/mistral-7b-instruct-v0.3', 
+  'mistral-fast': 'nvidia/mistral-nemo-minitron-8b-8k-instruct', 
   'google-light': 'google/gemma-4-31b-it',
-  'google-lightest': 'meta/muse-glimmer-30b', // was google/gemma-2b
-  'google-lighter': 'poolside/laguna-xs-2.1', // was google/gemma-3-4b-it
-  'm3': 'minimaxai/minimax-m3'
+  'google-lightest': 'meta/muse-glimmer-30b',
+  'google-lighter': 'poolside/laguna-xs-2.1',
+  'glm-flash': 'z-ai/glm-5.3-flash',
+  'm3.1': 'minimaxai/minimax-m3.1-flash',
+  'kimi': 'moonshotai/kimi-k3.1-pro',
+  'mistral-large': 'mistralai/mistral-large-4-1t-a52b', // always the damn comma
 };
 
 // Used when an unrecognized alias is requested. Must point at a live model.
-const DEFAULT_MODEL = 'google/gemma-4-31b-it';
+const DEFAULT_MODEL = 'google/diffusiongemma-26b-a4b-it';
 
 // Ordered by observed reliability/speed — an early failing model delays every fallback behind it.
 const FALLBACK_MODELS = [
